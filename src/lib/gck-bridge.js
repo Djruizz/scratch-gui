@@ -1,6 +1,6 @@
 import {costumeUpload, spriteUpload} from './file-uploader';
 
-const DEFAULT_ALLOWED_ORIGINS = 'http://localhost:3000,http://127.0.0.1:3000';
+const DEFAULT_ALLOWED_ORIGINS = 'http://localhost:3000,http://127.0.0.1:3000,https://gamecodekids.dario-jruiz31.workers.dev';
 const PROJECT_CHANGED_DEBOUNCE_MS = 1000;
 const SNAPSHOT_TIMEOUT_MS = 5000;
 
