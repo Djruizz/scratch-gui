@@ -42,13 +42,37 @@ const isAllowedOrigin = origin => {
     return getAllowedOrigins().has(origin);
 };
 
+const resolveInitialParentOrigin = () => {
+    if (verifiedParentOrigin) {
+        return verifiedParentOrigin;
+    }
+    if (typeof window !== 'undefined' && window.location) {
+        const ancestors = window.location.ancestorOrigins;
+        if (ancestors && ancestors.length > 0 && isAllowedOrigin(ancestors[0])) {
+            return ancestors[0];
+        }
+    }
+    if (typeof document !== 'undefined' && document.referrer) {
+        try {
+            const referrerOrigin = new URL(document.referrer).origin;
+            if (isAllowedOrigin(referrerOrigin)) {
+                return referrerOrigin;
+            }
+        } catch (e) {
+            // Ignore malformed referrer URLs.
+        }
+    }
+    return null;
+};
+
 const postToParent = (message, transfer = []) => {
     if (typeof window === 'undefined' || !window.parent || window.parent === window) {
         return;
     }
 
-    if (verifiedParentOrigin) {
-        window.parent.postMessage(message, verifiedParentOrigin, transfer);
+    const targetOrigin = resolveInitialParentOrigin();
+    if (targetOrigin) {
+        window.parent.postMessage(message, targetOrigin, transfer);
         return;
     }
 

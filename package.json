@@ -11,7 +11,7 @@
   },
   "main": "./dist/scratch-gui.js",
   "scripts": {
-    "build": "npm run prepublish && npm run clean && webpack --colors --bail",
+    "build": "npm run prepublish && npm run clean && node -e \"require('child_process').execSync('webpack --colors --bail', {stdio: 'inherit', env: Object.assign({}, process.env, {NODE_ENV: process.env.NODE_ENV || 'production'})})\"",
     "copy-to-app": "node -e \"const fs=require('fs');fs.rmSync('../gamecodekids/public/editor',{recursive:true,force:true});fs.cpSync('build','../gamecodekids/public/editor',{recursive:true});\"",
     "clean": "rimraf ./build && mkdirp build && rimraf ./dist && mkdirp dist",
     "deploy": "touch build/.nojekyll && gh-pages -t -d build -m \"[skip ci] Build for $(git log --pretty=format:%H -n1)\"",

@@ -186,10 +186,7 @@ module.exports = [
                 'process.env.ROOT': JSON.stringify(root),
                 'process.env.ROUTING_STYLE': JSON.stringify(process.env.ROUTING_STYLE || 'filehash'),
                 'process.env.ENABLE_WINDCHIMES': JSON.stringify(process.env.ENABLE_WINDCHIMES || ''),
-                'process.env.GCK_ALLOWED_ORIGINS': JSON.stringify(
-                    process.env.GCK_ALLOWED_ORIGINS ||
-                    'http://localhost:3000,http://127.0.0.1:3000,https://gamecodekids.dario-jruiz31.workers.dev'
-                )
+                'process.env.GCK_ALLOWED_ORIGINS': JSON.stringify(process.env.GCK_ALLOWED_ORIGINS || '')
             }),
             new HtmlWebpackPlugin({
                 chunks: ['editor'],
