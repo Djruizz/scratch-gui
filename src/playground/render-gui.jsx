@@ -10,6 +10,7 @@ const RenderGUI = props => (
         canUseCloud={false}
         hasCloudPermission={false}
         canChangeLanguage={false}
+        canManageFiles={false}
         canSave={false}
         basePath={process.env.ROOT}
         canEditTitle={false}
