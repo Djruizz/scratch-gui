@@ -15,6 +15,7 @@ const RenderGUI = props => (
         basePath={process.env.ROOT}
         canEditTitle={false}
         enableCommunity={false}
+        showMenuBar={false}
         {...props}
     />
 );
